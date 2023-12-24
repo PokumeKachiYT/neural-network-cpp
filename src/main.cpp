@@ -1,4 +1,5 @@
 #include <neural_network.h>
+#include <activations.h>
 
 int main() {
     NeuralNetwork *nn = new NeuralNetwork();
@@ -7,7 +8,11 @@ int main() {
     nn->new_layer(32);
     nn->new_layer(2);
 
+    std::vector<double> input;
+    input.push_back(4);
+    input.push_back(4);
 
+    nn->forward(input);
 
     return 0;
 }

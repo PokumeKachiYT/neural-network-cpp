@@ -13,7 +13,7 @@ class NeuralNetwork {
     public:
         NeuralNetwork();
         void new_layer(unsigned layer_size);
-        std::vector<Node> forward(std::vector<double> &input);
+        std::vector<double> forward(std::vector<double> &input);
     private:
         std::vector<std::vector<Node>> layers;
         std::vector<double> cache;

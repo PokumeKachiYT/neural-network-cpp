@@ -1,5 +1,10 @@
 #include <neural_network.h>
 #include <algorithm>
+#include <numeric>
+#include <stdexcept>
+#include <string>
+#include <stdio.h>
+#include <mem.h>
 
 NeuralNetwork::NeuralNetwork() {
 
@@ -25,8 +30,20 @@ void NeuralNetwork::new_layer(unsigned layer_size) {
     this->layers.push_back(layer);
 }
 
-std::vector<Node> NeuralNetwork::forward(std::vector<double> &input) {
-    std::copy(input.begin(),input.end(),this->cache.begin());
+std::vector<double> NeuralNetwork::forward(std::vector<double> &input) {
+    this->cache = input;
 
-    
+    if (cache.size() ^ this->layers[0].size()) {
+        throw std::invalid_argument("Invalid input data size, " + std::to_string(this->layers[0].size()) + " inputs expected");
+    }
+
+    for (std::vector<Node> layer: this->layers) {
+        double sum = std::accumulate(this->cache.begin(),this->cache.end(),0.0);
+        this->cache.clear();
+        for (Node node: layer) {
+            this->cache.push_back(node.weight * sum + node.bias);
+        }
+    }
+
+    return this->cache;
 }
