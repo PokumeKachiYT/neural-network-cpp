@@ -4,7 +4,7 @@
 int main() {
     NeuralNetwork *nn = new NeuralNetwork();
     
-    nn->new_layer(2);
+    nn->new_layer(2,activation::Tanh);
     nn->new_layer(32);
     nn->new_layer(2);
 
