@@ -1,14 +1,16 @@
 #ifndef ACTIVATIONS_H
-#define ACTIVATIONS_Hs
+#define ACTIVATIONS_H
 
 namespace activation {
-    struct Base {
-        static double func(double x);
-        static double derivative(double x);
-    ;;
-   
-    static activation::Base ReLU;
-    static activation::Base Tanh;
+    namespace ReLU {
+        double func(double);
+        double derivative(double);
+    }
+
+   namespace Tanh {
+        double func(double);
+        double derivative(double);
+    }
 };
 
 #endif

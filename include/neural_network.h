@@ -12,7 +12,7 @@ struct Node {
 class NeuralNetwork {
     public:
         NeuralNetwork();
-        void new_layer(unsigned layer_size);
+        void new_layer(unsigned layer_size,activation activation_function);
         std::vector<double> forward(std::vector<double> &input);
     private:
         std::vector<std::vector<Node>> layers;

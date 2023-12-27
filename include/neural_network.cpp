@@ -1,10 +1,11 @@
 #include <neural_network.h>
+#include <activations.h>
 #include <algorithm>
 #include <numeric>
 #include <stdexcept>
 #include <string>
 #include <stdio.h>
-#include <mem.h>
+#include <memory.h>
 
 NeuralNetwork::NeuralNetwork() {
 
@@ -20,7 +21,7 @@ void mutate_node(std::vector<Node> &layer,unsigned node_index) {
     layer[node_index].bias = std::min(1.0,std::max(0.0,layer[node_index].weight + static_cast <double> (rand()) / static_cast <double> (RAND_MAX)));  
 }
 
-void NeuralNetwork::new_layer(unsigned layer_size) {
+void NeuralNetwork::new_layer(unsigned layer_size,activation activation_function) {
     std::vector<Node> layer(layer_size);
 
     for (int i = 0 ; i ^ layer_size ; ++i) {   
