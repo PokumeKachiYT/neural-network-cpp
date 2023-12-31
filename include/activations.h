@@ -1,16 +1,23 @@
 #ifndef ACTIVATIONS_H
 #define ACTIVATIONS_H
+        
+enum ACTIVATION {
+    ReLU,
+    Tanh,
+};
 
-namespace activation {
-    namespace ReLU {
-        double func(double);
-        double derivative(double);
-    }
+class activation {
+    public:
+        double func(double x);
+        double derivative(double x);
+        activation(ACTIVATION type);
+        ACTIVATION type;
+        /*
 
-   namespace Tanh {
-        double func(double);
-        double derivative(double);
-    }
+            0: ReLU
+            1: Tanh
+        
+        */
 };
 
 #endif

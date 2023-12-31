@@ -1,4 +1,5 @@
 {
+    "zenMode.hideLineNumbers": false,
     "files.associations": {
         "iostream": "cpp",
         "array": "cpp",
