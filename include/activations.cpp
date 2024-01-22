@@ -1,6 +1,5 @@
 #include <activations.h>
 #include <cmath>
-#include <stdio.h>
 
 activation::activation(ACTIVATION TYPE) {
     type = TYPE;
@@ -23,7 +22,7 @@ double activation::derivative(double x) {
             return x > 0.0 ? 1 : 0.0;
         case ACTIVATION::Tanh:
             return 1 - tanh(x) * tanh(x);
-        default:
+        default:    
             break;
     }
 };

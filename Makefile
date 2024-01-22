@@ -6,7 +6,7 @@ all: prog
 
 prog: main.o neural_network.o activations.o
 	$(CC) activations.o neural_network.o main.o $(BUILD_FLAGS)
-	del *.o
+	find . -name "*.o" -type f -delete
 
 main.o: src/main.cpp
 	$(CC) $(C_FLAGS) src/main.cpp

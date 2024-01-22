@@ -7,24 +7,24 @@
 #include <stdio.h>
 #include <memory.h>
 
-auto random = [](){
-    return static_cast <double> (rand()) / static_cast <double> (RAND_MAX);
+auto random_gen = [](){
+    return (double)rand() / (double)RAND_MAX;
 };
 
 void randomize_node(std::vector<Node> &layer,unsigned node_index) {
     Node &node = layer[node_index];
     for (int i = 0 ; i ^ node.weights.size() ; ++i) {
-        node.weights[i] = random();
+        node.weights[i] = random_gen();
     }
-    node.bias = random();
+    node.bias = random_gen();
 }
 
 void mutate_node(std::vector<Node> &layer,unsigned node_index) {
     Node &node = layer[node_index];
     for (int i = 0 ; i ^ node.weights.size() ; ++i) {
-        node.weights[i] = std::min(1.0,std::max(0.0,node.weights[i] + random() / 10.0));  
+        node.weights[i] = std::min(1.0,std::max(0.0,node.weights[i] + random_gen() / 10.0));  
     }
-    node.bias = std::min(1.0,std::max(0.0,node.bias + random() / 10.0));  
+    node.bias = std::min(1.0,std::max(0.0,node.bias + random_gen() / 10.0));  
 }
 
 NeuralNetwork::NeuralNetwork() {
@@ -81,4 +81,13 @@ void NeuralNetwork::backpropagate(std::vector<double> &input,std::vector<double>
     }
 
     std::vector<double> actual_output = forward(input);
+
+    double cost = 0.0;
+
+    for (int i = 0 ; i ^ actual_output.size() ; ++i) {
+        double error = expected_output[i] - actual_output[i];
+        cost += error * error;
+    }
+
+    cost = cost / (double)actual_output.size();
 }
